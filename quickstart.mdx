@@ -1,81 +1,72 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
-icon: 'rocket'
+title: 'Gorilla Time V2 quickstart: first session guide'
+description: 'Open the Gorilla Time V2 overlay, select a time preset, and toggle rain on or off — walk through every control in your first session.'
 ---
 
-## Get started in three steps
+This guide walks you through using Gorilla Time V2 for the first time. By the end you'll know how to open the GUI, select a time preset, and toggle rain — the full range of what the plugin offers. It assumes you've already installed BepInEx and placed the plugin DLL in your plugins folder. If you haven't, see the [installation guide](/installation) first.
 
-Get your documentation site running locally and make your first customization.
+<Tip>
+  Always run Gorilla Time V2 in a private room. Mods are visible to other players and using them in public lobbies can get you banned.
+</Tip>
 
-### Step 1: Set up your local environment
+## Steps
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+<Steps>
+  <Step title="Launch Gorilla Tag">
+    Start Gorilla Tag through Steam. BepInEx initializes Gorilla Time V2 automatically during startup — no extra steps required.
+  </Step>
 
-### Step 2: Deploy your changes
+  <Step title="Join or create a private room">
+    From the main area, use a computer terminal to create a private room or join one with a code you control. Stay out of public lobbies while the mod is active.
+  </Step>
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+  <Step title="Open the GUI">
+    Press **T** on your keyboard. A small dark window titled "Gorilla Time V2" will appear on screen. You can drag it by the title bar to reposition it anywhere. Press **T** again at any time to hide it.
+  </Step>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+  <Step title="Select a time preset">
+    Click one of the five toggle buttons to set the time of day. The selected preset stays active and is applied on every physics frame until you pick a different one.
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    | Button | Effect |
+    |--------|--------|
+    | Morning | Early morning light (`SetTimeOfDay(1)`) |
+    | 10AM | Mid-morning light (`SetTimeOfDay(3)`) |
+    | Day | Full daylight (`SetTimeOfDay(4)`) |
+    | Evening | Late afternoon light (`SetTimeOfDay(6)`) |
+    | Night | Dark / night sky (`SetTimeOfDay(0)`) |
+  </Step>
 
-### Step 3: Go live
+  <Step title="Try the weather controls">
+    Below the time toggles is a **Weather** section with two buttons:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    - **Start Rain** — fills the game's weather cycle with rain, starting precipitation immediately.
+    - **Stop Rain** — clears the weather cycle, stopping rain.
 
-## Next steps
+    Click either button to see the effect in real time.
+  </Step>
 
-Now that you have your docs running, explore these key features:
+  <Step title="Close the GUI">
+    Press **T** to hide the window, or click the **Close** button at the bottom of the GUI. Your time and weather selections remain active after the GUI is closed.
+  </Step>
+</Steps>
+
+## GUI controls at a glance
+
+| Control | Type | Description |
+|---------|------|-------------|
+| Morning / 10AM / Day / Evening / Night | Toggle | Sets the active time-of-day preset |
+| Start Rain | Button | Enables rain across the weather cycle |
+| Stop Rain | Button | Disables rain across the weather cycle |
+| Close | Button | Hides the GUI window |
+| Title bar drag | Drag | Repositions the window on screen |
+
+## Explore further
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Learn how Gorilla Time V2 works and what it changes in the game.
+  </Card>
+  <Card title="Installation" icon="download" href="/installation">
+    Review the install steps or set up the plugin on a new machine.
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>

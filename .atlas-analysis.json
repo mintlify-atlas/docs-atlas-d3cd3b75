@@ -1,0 +1,44 @@
+{
+  "projectType": "general",
+  "projectName": "Gorilla Time V2",
+  "projectDescription": "A BepInEx plugin for Gorilla Tag that adds an in-game GUI to control the time of day and weather.",
+  "theme": "almond",
+  "primaryColor": "#5B3A8C",
+  "lightColor": "#7C55C4",
+  "darkColor": "#3A2260",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": ["introduction", "installation", "quickstart"]
+      },
+      {
+        "group": "Usage",
+        "pages": ["usage/gui-overview", "usage/time-control", "usage/weather-control"]
+      },
+      {
+        "group": "Development",
+        "pages": ["development/project-structure", "development/building", "development/contributing"]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "In-game GUI toggled with the T key",
+    "Set time of day: Morning, 10AM, Day, Evening, Night",
+    "Weather control: Start or stop rain",
+    "Draggable overlay window with dark theme styling",
+    "BepInEx + HarmonyX plugin architecture",
+    "Persistent across scene loads via DontDestroyOnLoad"
+  ],
+  "publicApiSurface": [
+    "plugin (BepInEx BaseUnityPlugin entry point)",
+    "Main.OnGUI() — renders the draggable GUI window",
+    "Main.GTimeModController() — time and weather toggle controls",
+    "Main.StartRain() — sets all weather cycle entries to rain",
+    "Main.StopRain() — sets all weather cycle entries to clear",
+    "Main.SystemSwitch() — applies selected TimeSettings via BetterDayNightManager.SetTimeOfDay()",
+    "Pacther.Apply() — initializes HarmonyX patching",
+    "Constantss.GUID = \"Astra.Mods.Gorilla.TimeV2\"",
+    "Constantss.Version = \"2.0\""
+  ]
+}

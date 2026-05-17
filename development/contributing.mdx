@@ -1,0 +1,76 @@
+---
+title: "How to contribute to the Gorilla Time V2 project"
+description: "Report bugs, propose new time or weather features, and submit pull requests to Gorilla Time V2 — a focused BepInEx plugin for Gorilla Tag."
+---
+
+Gorilla Time V2 is a small, focused plugin and contributions of all kinds are welcome. Whether you've spotted a bug, have an idea for a new time-of-day preset, or want to improve the code directly, this page explains the best way to get involved. The project is intentionally scoped to time and weather features — keeping that focus in mind when contributing helps maintain a clean, predictable codebase.
+
+## Reporting issues
+
+If the plugin crashes, a time setting doesn't apply correctly, or the GUI behaves unexpectedly, open an issue on GitHub so it can be tracked and fixed.
+
+<Card title="Open an issue on GitHub" icon="bug" href="https://github.com/ASTRA228b/Gorilla-Time-V2/issues">
+  Report bugs and unexpected behavior on the Gorilla Time V2 issue tracker.
+</Card>
+
+When filing a bug report, include:
+
+- Your BepInEx version and Gorilla Tag game version
+- A description of what you expected versus what happened
+- The relevant section of `BepInEx/LogOutput.log` if the plugin produced an error
+
+## Suggesting features
+
+Feature requests are also tracked as GitHub issues. Open a new issue and apply the **feature request** label. Describe the feature, why it fits the plugin's time/weather scope, and any relevant `BetterDayNightManager` API details you've found. The more specific the proposal, the easier it is to evaluate and implement.
+
+## Submitting code
+
+Code contributions follow the standard GitHub fork-and-pull-request workflow:
+
+<Steps>
+  <Step title="Fork the repository">
+    Click **Fork** on the [GitHub repository page](https://github.com/ASTRA228b/Gorilla-Time-V2) to create your own copy.
+  </Step>
+
+  <Step title="Create a branch">
+    Create a descriptive branch off `main` for your change:
+
+    ```bash
+    git checkout -b feature/sunrise-preset
+    ```
+  </Step>
+
+  <Step title="Make your changes">
+    Edit the source files. See the project structure and building pages linked below for orientation. Keep changes scoped to time or weather functionality — unrelated refactors or new feature categories are better discussed in an issue first.
+
+    <Tip>
+      Test all changes in a **private Gorilla Tag room** before submitting. Private rooms let you freely cycle through time settings and trigger rain without affecting other players.
+    </Tip>
+  </Step>
+
+  <Step title="Open a pull request">
+    Push your branch and open a pull request against `main` on the upstream repository. Describe what the change does, which issue it addresses (if any), and how you tested it in-game.
+  </Step>
+</Steps>
+
+## Code style
+
+The project follows standard C# conventions as used throughout the existing source:
+
+- **PascalCase** for types, methods, and properties (`TimeSettings`, `SystemSwitch`, `StartRain`)
+- **camelCase** for local variables and parameters (`manager`, `timeSettings`)
+- Keep methods short and single-purpose — `SystemSwitch`, `StartRain`, and `StopRain` are good examples of the expected granularity
+- Namespace declarations use the file-scoped form (`namespace Gorilla_Time.Core;`) introduced in C# 10
+
+When in doubt, match the style of the file you're editing rather than introducing new patterns.
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Project structure" icon="folder-tree" href="/development/project-structure">
+    Understand every file, namespace, and the plugin lifecycle before diving in.
+  </Card>
+  <Card title="Building from source" icon="hammer" href="/development/building">
+    Set up your environment and compile the plugin locally.
+  </Card>
+</CardGroup>

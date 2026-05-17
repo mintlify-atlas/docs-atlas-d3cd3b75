@@ -1,0 +1,83 @@
+---
+title: "Start and stop rain in Gorilla Tag with Gorilla Time V2"
+description: "Use Gorilla Time V2's Start Rain and Stop Rain buttons to override the game's weatherCycle array and force precipitation on or off instantly."
+---
+
+Gorilla Time V2 exposes two buttons in the overlay window — **Start Rain** and **Stop Rain** — that directly modify Gorilla Tag's internal weather system. Both buttons write to the `weatherCycle` array on `BetterDayNightManager.instance`, which is the same manager responsible for the game's day-night transitions. Because the write happens immediately when you press the button, you can switch the weather state at any point during a session without reloading the scene.
+
+## How the weather buttons work
+
+Gorilla Tag stores its weather schedule in a `weatherCycle` array. Each element in the array is a `WeatherType` enum value. Gorilla Time V2 iterates over the array and overwrites every entry:
+
+- **Start Rain** sets each entry to `(WeatherType)1`, which corresponds to `WeatherType.Rain`.
+- **Stop Rain** sets each entry to `(WeatherType)0`, which corresponds to `WeatherType.None`.
+
+Both methods include a null check on the manager and the array before iterating, so pressing either button when the manager has not yet initialized is handled gracefully without throwing an exception.
+
+## Source code
+
+```csharp
+private void StartRain()
+{
+    var manager = BetterDayNightManager.instance;
+    if (manager == null || manager.weatherCycle == null)
+        return;
+    for (int Yes = 1; Yes < manager.weatherCycle.Length; Yes++)
+    {
+        manager.weatherCycle[Yes] = (WeatherType)1;
+    }
+}
+
+private void StopRain()
+{
+    var manager = BetterDayNightManager.instance;
+    if (manager == null || manager.weatherCycle == null)
+        return;
+    for (int No = 1; No < manager.weatherCycle.Length; No++)
+    {
+        manager.weatherCycle[No] = (WeatherType)0;
+    }
+}
+```
+
+<Note>
+  Both loops start at index `1`, not `0`. Index 0 of the `weatherCycle` array is left untouched. This matches the original plugin code exactly.
+</Note>
+
+## Starting and stopping rain
+
+<Steps>
+  <Step title="Open the overlay">
+    Press **T** to open the Gorilla Time V2 window.
+  </Step>
+  <Step title="Click Start Rain">
+    Click the **Start Rain** button. The plugin immediately iterates the `weatherCycle` array and sets every entry (from index 1 onward) to `WeatherType.Rain`.
+  </Step>
+  <Step title="Wait for the cycle to update">
+    The weather change may not be visible the instant you press the button. The game reads from `weatherCycle` on its own schedule, so rain typically appears within the next weather cycle tick.
+  </Step>
+  <Step title="Click Stop Rain to clear">
+    Click **Stop Rain** to set all entries back to `WeatherType.None`. Rain will stop once the game processes the updated cycle.
+  </Step>
+</Steps>
+
+<Note>
+  Weather changes are not applied every frame like the time override — they are a one-shot write to the `weatherCycle` array. The game reads that array on its own internal schedule, so there may be a brief delay between pressing the button and seeing the weather change in game.
+</Note>
+
+<Note>
+  If `BetterDayNightManager.instance` or its `weatherCycle` array is `null` when you press either button, the method returns immediately without doing anything. No error is thrown. This can happen if the manager has not finished initializing when the button is pressed.
+</Note>
+
+<Tip>
+  Combine **Start Rain** with the **Night** time setting for a dark, rainy atmosphere. See [Controlling time of day](/usage/time-control) for details on locking the game to nighttime.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="GUI overview" icon="window" href="/usage/gui-overview">
+    See every control in the overlay and how the window is styled
+  </Card>
+  <Card title="Controlling time of day" icon="sun" href="/usage/time-control">
+    Lock the game to Morning, Day, Evening, Night, and more
+  </Card>
+</CardGroup>

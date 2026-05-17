@@ -1,0 +1,78 @@
+---
+title: "Gorilla Time V2 overlay window: complete controls guide"
+description: "A guided tour of the Gorilla Time V2 GUI overlay — how to open it, what every control does, and how to reposition the window on screen."
+---
+
+The Gorilla Time V2 overlay is a dark-themed GUI window rendered directly over the Gorilla Tag viewport using Unity's immediate-mode GUI system. Pressing **T** on your keyboard toggles the window open and closed at any time during gameplay. The window opens at position 110, 110 pixels from the top-left of the screen and measures 220 × 220 pixels. You can click and drag the window title bar to reposition it anywhere on screen.
+
+## Opening and closing the overlay
+
+<Steps>
+  <Step title="Launch Gorilla Tag">
+    Start the game normally. Gorilla Time V2 loads automatically with BepInEx on startup.
+  </Step>
+  <Step title="Press T to open">
+    While in-game, press **T** on your keyboard. The overlay window appears on screen.
+  </Step>
+  <Step title="Press T again or click Close">
+    Press **T** a second time, or click the **Close** button at the bottom of the window, to hide the overlay.
+  </Step>
+</Steps>
+
+## Window appearance
+
+The window uses a custom dark style applied once on first render. The title bar reads **Gorilla Time V2**.
+
+| Property | Value |
+|---|---|
+| Default position | 110 px from left, 110 px from top |
+| Size | 220 × 220 pixels |
+| Window background | Dark charcoal — `Color(0.1, 0.1, 0.1, 1.0)` |
+| Button background | Slightly lighter charcoal — `Color(0.2, 0.2, 0.2, 1.0)` |
+| Button text (default) | White |
+| Button text (hover) | Blue |
+| Button text (active / held) | Red |
+| Button text (toggle active) | Blue |
+
+## Controls reference
+
+The window contains two functional sections: time-of-day toggles and weather buttons.
+
+| Control | Type | Section | What it does |
+|---|---|---|---|
+| **Morning** | Radio toggle | Time | Continuously sets time of day to morning light |
+| **10AM** | Radio toggle | Time | Continuously sets time of day to mid-morning |
+| **Day** | Radio toggle | Time | Continuously sets time of day to full daylight |
+| **Evening** | Radio toggle | Time | Continuously sets time of day to golden hour |
+| **Night** | Radio toggle | Time | Continuously sets time of day to nighttime |
+| **Weather** | Label | Weather | Section header — not interactive |
+| **Start Rain** | Button | Weather | Sets all weather cycle entries to rain |
+| **Stop Rain** | Button | Weather | Clears all weather cycle entries to no weather |
+| **Close** | Button | — | Hides the overlay (same as pressing **T**) |
+
+## Toggle behavior
+
+The five time controls behave like a radio group. Selecting one sets it as the active time setting, and the plugin applies that time on every `FixedUpdate` tick — roughly 50 times per second. This means the game's day-night cycle cannot drift away from your chosen setting while a toggle is active.
+
+Clicking a different toggle switches the active setting immediately. There is no "none" option in the GUI — once you pick a time, the game stays at that setting until you pick another or close Gorilla Tag.
+
+<Note>
+  Only one time toggle can be active at a time. Clicking a different toggle automatically switches to that setting.
+</Note>
+
+<Note>
+  Hiding the overlay with **T** or clicking **Close** does not stop the time override. The selected time continues to be applied every `FixedUpdate` tick even while the window is hidden.
+</Note>
+
+## Repositioning the window
+
+Click and drag anywhere on the **Gorilla Time V2** title bar to move the window. The new position is stored in the `Window` rect for the rest of the session but resets to 110, 110 on the next game launch.
+
+<CardGroup cols={2}>
+  <Card title="Controlling time of day" icon="sun" href="/usage/time-control">
+    Learn what each time setting looks like in game and how continuous time overrides work
+  </Card>
+  <Card title="Controlling weather" icon="cloud-rain" href="/usage/weather-control">
+    Understand how Start Rain and Stop Rain modify the weather cycle
+  </Card>
+</CardGroup>

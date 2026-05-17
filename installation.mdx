@@ -1,0 +1,80 @@
+---
+title: 'Install Gorilla Time V2 on your Gorilla Tag PC'
+description: 'Copy the Gorilla Time V2 plugin DLL into your BepInEx plugins folder to add in-game time of day and weather control to Gorilla Tag.'
+---
+
+Installing Gorilla Time V2 takes a couple of minutes. You copy a single DLL into a specific folder inside your Gorilla Tag installation, and BepInEx picks it up automatically the next time you launch the game. The steps below walk you through the full process, from verifying prerequisites to confirming the plugin loaded.
+
+<Warning>
+  Using mods in public lobbies can result in a ban from Gorilla Tag. Always use Gorilla Time V2 in private rooms only.
+</Warning>
+
+<Note>
+  Gorilla Time V2 is a PC-only plugin. It requires the Steam version of Gorilla Tag and will not work on standalone Meta Quest.
+</Note>
+
+## Prerequisites
+
+Before you install, make sure you have:
+
+- **Gorilla Tag** installed via Steam on a Windows PC
+- **BepInEx** installed into your Gorilla Tag directory. If you haven't done this yet, follow the [BepInEx installation guide](https://docs.bepinex.dev/articles/user_guide/installation/index.html) before continuing.
+
+## Installation steps
+
+<Steps>
+  <Step title="Verify BepInEx is installed">
+    Open your Gorilla Tag folder. The default path is:
+
+    ```
+    C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag\
+    ```
+
+    You should see a `BepInEx` folder at the root. Inside it, confirm that a `plugins` subfolder exists. If neither folder is present, install BepInEx first.
+  </Step>
+
+  <Step title="Build or obtain the plugin DLL">
+    You can either build the plugin from source or obtain a pre-built DLL.
+
+    **To build from source**, open the solution in Visual Studio and build in Release configuration. The project is configured to output directly to:
+
+    ```
+    C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag\BepInEx\plugins\MO\
+    ```
+
+    The build will place `Gorilla Time V2.dll` there automatically if you have write access to that path.
+
+    **If you have a pre-built DLL**, continue to the next step.
+  </Step>
+
+  <Step title="Copy the DLL to the plugins folder">
+    If you're placing the DLL manually, copy `Gorilla Time V2.dll` into:
+
+    ```
+    C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag\BepInEx\plugins\MO\
+    ```
+
+    Create the `MO` subfolder if it doesn't already exist. The final path to the file should look like:
+
+    ```
+    BepInEx\plugins\MO\Gorilla Time V2.dll
+    ```
+  </Step>
+
+  <Step title="Launch Gorilla Tag">
+    Start Gorilla Tag through Steam. BepInEx runs before the game loads and will automatically find and initialize any DLLs in the `plugins` folder, including Gorilla Time V2.
+
+    Once you're in game, press **T** to open the GUI and confirm the plugin is running.
+  </Step>
+</Steps>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="play" href="/quickstart">
+    Learn how to open the GUI and use the time and weather controls.
+  </Card>
+  <Card title="GUI overview" icon="window" href="/usage/gui-overview">
+    See every control in the overlay window and how the dark theme works.
+  </Card>
+</CardGroup>

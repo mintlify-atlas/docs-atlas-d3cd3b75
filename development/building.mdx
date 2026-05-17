@@ -1,0 +1,86 @@
+---
+title: "Build Gorilla Time V2 from source with Visual Studio"
+description: "Step-by-step instructions for compiling Gorilla Time V2 locally: Visual Studio setup, resolving Gorilla Tag DLL references, and build output paths."
+---
+
+Gorilla Time V2 is built with the standard MSBuild toolchain via a Visual Studio solution. The project targets .NET Framework 4.8 and references DLLs directly from your local Gorilla Tag installation, so both Gorilla Tag and BepInEx must be present on the build machine before the solution will compile successfully.
+
+## Prerequisites
+
+Before opening the solution, confirm you have the following installed and set up:
+
+- **Visual Studio 2022** (Community or higher) with the **.NET desktop development** workload, or **JetBrains Rider**
+- **.NET Framework 4.8 SDK** — included with Visual Studio 2022 by default
+- **Gorilla Tag** installed via Steam at the default location (`C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag\`)
+- **BepInEx** installed inside the Gorilla Tag directory (the `BepInEx/` folder must exist with its `core/` and `plugins/` subdirectories)
+
+## Build steps
+
+<Steps>
+  <Step title="Clone the repository">
+    Clone the repository from GitHub to your local machine:
+
+    ```bash
+    git clone https://github.com/ASTRA228b/Gorilla-Time-V2.git
+    ```
+  </Step>
+
+  <Step title="Open the solution">
+    Open `ASTRAS BASIC ROOM JOINER.sln` in Visual Studio 2022 or Rider. The solution contains a single project — `Gorilla Time V2.csproj`.
+  </Step>
+
+  <Step title="Verify DLL references">
+    Check that all references in the project resolve without errors. In Visual Studio, expand **References** in Solution Explorer — any unresolved reference will show a warning icon.
+
+    <Warning>
+      All DLL reference `HintPath` values in `Gorilla Time V2.csproj` are hardcoded to the default Steam installation path (`C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag\`). If Gorilla Tag is installed in a different directory, you must update every `HintPath` in the `.csproj` to match your actual installation path before the project will build.
+    </Warning>
+
+    The core dependencies that must resolve are:
+
+    | Reference | Location |
+    |---|---|
+    | `0Harmony` | `BepInEx\core\0Harmony.dll` |
+    | `BepInEx` | `BepInEx\core\BepInEx.dll` |
+    | `Assembly-CSharp` | `Gorilla Tag_Data\Managed\Assembly-CSharp.dll` |
+    | `UnityEngine` | `Gorilla Tag_Data\Managed\UnityEngine.dll` |
+    | `Unity.InputSystem` | `Gorilla Tag_Data\Managed\Unity.InputSystem.dll` |
+  </Step>
+
+  <Step title="Build the solution">
+    Press **Ctrl+Shift+B** (Visual Studio) or **Ctrl+F9** (Rider) to build the solution. You can also use the **Build → Build Solution** menu item.
+
+    A successful build produces no errors in the Error List. Warnings about nullable reference types or unused variables are non-fatal.
+  </Step>
+
+  <Step title="Confirm the output">
+    The compiled DLL is written automatically to the BepInEx plugins directory — no manual copying required.
+
+    <Note>
+      The output path is configured directly in `Gorilla Time V2.csproj` via the `OutputPath` and `AppendTargetFrameworkToOutputPath` properties:
+
+      ```xml
+      <PropertyGroup>
+        <OutputPath>C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag\BepInEx\plugins\MO\</OutputPath>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+      </PropertyGroup>
+      ```
+
+      The DLL lands at `BepInEx\plugins\MO\Gorilla Time V2.dll`. BepInEx loads all DLLs from subdirectories of `plugins\`, so the `MO\` subfolder is picked up automatically.
+    </Note>
+  </Step>
+
+  <Step title="Launch Gorilla Tag to test">
+    Start Gorilla Tag via Steam. BepInEx will load the plugin during startup. Once in-game, press **T** to open the Gorilla Time V2 GUI and verify that time and weather controls are working correctly.
+  </Step>
+</Steps>
+
+<CardGroup cols={2}>
+  <Card title="Project structure" icon="folder-tree" href="/development/project-structure">
+    Understand every file, namespace, and the plugin lifecycle before diving in.
+  </Card>
+  <Card title="Contributing" icon="code-pull-request" href="/development/contributing">
+    Report bugs, suggest features, or open a pull request.
+  </Card>
+</CardGroup>

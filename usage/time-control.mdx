@@ -1,0 +1,89 @@
+---
+title: "Set and lock time of day in Gorilla Tag with toggles"
+description: "Use Gorilla Time V2's five time presets to lock Gorilla Tag to Morning, 10AM, Day, Evening, or Night using BetterDayNightManager overrides."
+---
+
+Gorilla Time V2 gives you precise control over Gorilla Tag's day-night cycle through five radio-style toggles in the overlay window. Each toggle maps to a specific `SetTimeOfDay` value on `BetterDayNightManager` — the game's internal day-night manager. Once you select a setting, the plugin re-applies it every `FixedUpdate` tick so the game never drifts back to its default cycle while your override is active.
+
+## Time settings
+
+| Toggle | `SetTimeOfDay` value | In-game appearance |
+|---|---|---|
+| **Morning** | `1` | Early morning light with a low sun angle |
+| **10AM** | `3` | Mid-morning brightness, sun climbing higher |
+| **Day** | `4` | Full daylight, high sun position |
+| **Evening** | `6` | Golden-hour glow, long shadows |
+| **Night** | `0` | Dark sky, nighttime ambient lighting |
+
+## How continuous overrides work
+
+When you activate a toggle, the selected `TimeSettings` enum value is stored. On each `FixedUpdate` call — the fixed physics tick that fires approximately 50 times per second — the plugin runs a switch statement and calls `SetTimeOfDay` with the corresponding value.
+
+```csharp
+private void FixedUpdate()
+{
+    SystemSwitch();
+}
+
+private void SystemSwitch()
+{
+    switch (timeSettings)
+    {
+        case TimeSettings.Morning:
+            BetterDayNightManager.instance.SetTimeOfDay(1);
+            break;
+        case TimeSettings.TenAM:
+            BetterDayNightManager.instance.SetTimeOfDay(3);
+            break;
+        case TimeSettings.Day:
+            BetterDayNightManager.instance.SetTimeOfDay(4);
+            break;
+        case TimeSettings.Evning:
+            BetterDayNightManager.instance.SetTimeOfDay(6);
+            break;
+        case TimeSettings.Night:
+            BetterDayNightManager.instance.SetTimeOfDay(0);
+            break;
+    }
+}
+```
+
+Because the override runs every fixed tick, the game's natural day-night progression cannot advance while a setting is active. The sky, lighting, and shadows are locked to your chosen time for as long as the toggle remains selected.
+
+## Switching between time settings
+
+Click any of the five toggles to change the active time setting. The plugin immediately stores the new `TimeSettings` value and begins applying it every `FixedUpdate` tick. There is no "none" option available in the GUI — once a time is selected, it remains active for the rest of the session unless you pick a different preset.
+
+<Note>
+  Closing the overlay with the **Close** button or pressing **T** does not clear the active time setting. The override continues running in the background via `FixedUpdate` even when the window is hidden. Click the active toggle off first if you want to restore normal time behavior.
+</Note>
+
+## Selecting a time setting
+
+<Steps>
+  <Step title="Open the overlay">
+    Press **T** to open the Gorilla Time V2 window.
+  </Step>
+  <Step title="Click a time toggle">
+    Click **Morning**, **10AM**, **Day**, **Evening**, or **Night**. The toggle highlights in blue to indicate it is active.
+  </Step>
+  <Step title="Observe the change">
+    The sky and lighting update within the next `FixedUpdate` tick — nearly instantly. The time stays locked for as long as the toggle remains active.
+  </Step>
+  <Step title="Switch or keep the setting">
+    To change the time, click a different toggle. Your selected setting stays active until you choose another, even if you close the overlay.
+  </Step>
+</Steps>
+
+<Tip>
+  **Evening** (`SetTimeOfDay(6)`) and **Night** (`SetTimeOfDay(0)`) create dramatically different atmospheres compared to the default daytime setting. Try combining **Night** with rain for a much darker, more immersive game environment — see [Controlling weather](/usage/weather-control) for details.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="GUI overview" icon="window" href="/usage/gui-overview">
+    See all controls in the overlay window and how the dark theme is configured
+  </Card>
+  <Card title="Controlling weather" icon="cloud-rain" href="/usage/weather-control">
+    Add rain on top of your chosen time setting for extra atmosphere
+  </Card>
+</CardGroup>
